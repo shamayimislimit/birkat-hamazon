@@ -16,6 +16,11 @@ export interface BirkatContent {
     jerusalem: string[];
     buildingJerusalem: string[];
     benevolent: string[];
+    // Optional Harachaman additions, shown as collapsible sections after the Harachaman block
+    harachamanRoshChodesh?: string[];
+    harachamanMoed?: string[];
+    // Harachaman lines that follow those additions in some nusachim (Ashkenaz)
+    benevolentEnd?: string[];
     wedding?: string[];
     guestBlessing?: string[];
     britMilah?: string[];
@@ -114,13 +119,16 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
         "Guest says: Harachaman hu yevarech et ba'al habayit hazeh ve'et ba'alat habayit hazeh, otam ve'et betam ve'et zar'am ve'et kol asher lahem. Yehi ratzon, shelo yevosh ba'al habayit ba'olam hazeh, velo yikhalem la'olam haba, veyitzlaḥ me'od bechol nechasav, veyihyu nechasav unchaseinu matzlichim ukerovim la'ir, ve'al yishlot Satan lo bema'asei yadav velo bema'asei yadenu, ve'al yizdakēk lo lefanav velo lefanenu shum devar hirhur chet va'averah ve'avon me'atah ve'ad olam.",
         "Otam ve'et betam ve'et zar'am ve'et kol asher lahem, otanu ve'et kol asher lanu, kemo shenivrechu avotenu Avraham Yitzchak veYa'akov bakol mikol kol – ken yevarech otanu kulanu yachad bivrachah shelemah. Venomar: Amen.",
         "Bamarom yelamdu aleihem ve'aleinu zechut sheteheלמשמרת shalom. Venisa verachah me'et Adonai, utzedakah me'Elohei yish'enu, venimtza chen vesechel tov be'enei Elohim ve'adam.",
-        "",
-        "On Rosh Chodesh: Harachaman hu yechadesh aleinu et hachodesh hazeh letovah velivrachah.",
-        "",
-        "On Sukkot: Harachaman hu yakim lanu et sukat David hanofelet.",
-        "",
+      ],
+      harachamanRoshChodesh: [
+        "Harachaman hu yechadesh aleinu et hachodesh hazeh letovah velivrachah."
+      ],
+      harachamanMoed: [
+        "On Sukkot:",
+        "Harachaman hu yakim lanu et sukat David hanofelet."
+      ],
+      benevolentEnd: [
         "Some add: Harachaman hu yevarech et medinat Yisrael, reshit tzemiḥat ge'ulatenu.",
-        "",
         "Harachaman hu yevarech et chayalei tzeva hahagana leYisrael ve'anshei kochot habitachon, ha'omdim al mishmar artzenu ve'arei Eloheinu, migvul haLevanon ve'ad midbar Mitzrayim, umin hayam hagadol ad levo ha'aravah, bayabashah ba'avir uvayam.",
         "",
         "Harachaman hu yezakenu limot haMashiaḥ ulchayei ha'olam haba. Migdil (on days when Musaf is recited and at Melaveh Malkah: Migdol) yeshu'ot malko, ve'oseh chesed limshicho, leDavid ulzar'o ad olam.",
@@ -223,17 +231,24 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
         "",
         "Harachaman hu yifrosh aleinu sukat shelomo.",
         "",
-        "Some add: Harachaman hu yevarech et medinat Yisrael (reshit tzemiḥat ge'ulatenu).",
-        "",
-        "Some add: Harachaman hu yevarech et chayalei tzeva hahagana leYisrael ve'anshei kochot habitachon ha'omdim al mishmar artzenu.",
+        "Some add: Harachaman hu yevarech et medinat Yisrael, reshit tzemiḥat ge'ulatenu.",
+        "Harachaman hu yevarech et chayalei tzeva hahagana leYisrael ve'anshei kochot habitachon ha'omdim al mishmar artzenu.",
         "",
         "Harachaman hu yita Torato ve'ahavato belibenu vetihyeh yir'ato al panenu levilti necheta, veyihyu chol ma'asenu leshem shamayim.",
+      ],
+      harachamanRoshChodesh: [
+        "Harachaman hu yechadesh aleinu et hachodesh hazeh letovah velivrachah."
+      ],
+      harachamanMoed: [
+        "On Sukkot:",
+        "Harachaman hu yezakenu leshev besukat oro shel livyatan.",
         "",
-        "On Rosh Chodesh: Harachaman hu yechadesh aleinu et hachodesh hazeh letovah velivrachah.",
+        "Harachaman hu yashpi'a aleinu shefa kedushah vetaharah mishiv'ah ushpizin ila'in kadishin, zechutam tehe magen vetzinah ba'adenu.",
         "",
-        "On Sukkot: Harachaman hu yezakenu leshev besukat oro shel livyatan. Harachaman hu yashpi'a aleinu shefa kedushah vetaharah mishiv'ah ushpizin ila'in kadishin, zechutam tehe magen vetzinah ba'adenu. Harachaman hu yakim lanu et sukat David hanofelet.",
+        "Harachaman hu yakim lanu et sukat David hanofelet.",
         "",
-        "On Chol Hamoed: Harachaman hu yagi'enu lemo'adim velirgalim acherim haba'im likratenu leshalom."
+        "On Chol Hamoed:",
+        "Harachaman hu yagi'enu lemo'adim velirgalim acherim haba'im likratenu leshalom."
       ],
       guestBlessing: [
         "Harachaman hu yevarech et hashulchan hazeh she'achalnu alav, visader bo kol ma'adanei olam, veyihyeh keshulchano shel Avraham avinu alav hashalom. Kol ra'ev mimenu yochal, vechol tzame mimenu yishteh, ve'al yechsar mimenu kol tov la'ad ule'olmei olamim, amen. Harachaman hu yevarech et ba'al habayit hazeh uva'al hasedah hazot, hu uvanav ve'ishto vechol asher lo, bevanim sheyichyu uvnichasim sheyirbu. Barech Adonai cheilo ufoal yadav tirtzeh, veyihyu nechasav unchaseinu matzlichim ukerovim la'ir, ve'al yizdakek lefanav velo lefanenu shum devar chet vehirhur avon, sas vesameach kol hayamim be'osher vechavod me'atah ve'ad olam, lo yevosh ba'olam hazeh velo yikalem la'olam haba, amen ken yehi ratzon."

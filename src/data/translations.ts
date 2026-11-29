@@ -147,6 +147,16 @@ export const translations = {
     french: 'Yaalé Véyavo',
     english: 'Yaaleh Veyavo',
   },
+  harachamanRoshChodesh: {
+    hebrew: 'ראש חודש',
+    french: 'Roch Hodech',
+    english: 'Rosh Chodesh',
+  },
+  harachamanMoed: {
+    hebrew: 'סוכות וחול המועד',
+    french: 'Souccot et Hol Hamoed',
+    english: 'Sukkot and Chol Hamoed',
+  },
   guestBlessing: {
     hebrew: 'ברכת האורח',
     french: 'Bénédiction de l\'invité',

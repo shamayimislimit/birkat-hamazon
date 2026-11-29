@@ -335,6 +335,8 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     guestBlessing: false,
     britMilah: false,
     shevaBrachot: false,
+    harachamanRoshChodesh: false,
+    harachamanMoed: false,
   });
 
   const SectionCard = ({ children, sectionKey, transparent = false }: { children: string[]; sectionKey: string; transparent?: boolean }) => {
@@ -501,6 +503,33 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
       {text.sections.benevolent.length > 0 && (
         <SectionCard sectionKey="benevolent">
           {text.sections.benevolent}
+        </SectionCard>
+      )}
+
+      {/* Optional Harachaman additions: collapsible like the other occasional sections */}
+      {text.sections.harachamanRoshChodesh && text.sections.harachamanRoshChodesh.length > 0 && (
+        <CollapsibleSection
+          isOpen={openSections.harachamanRoshChodesh}
+          onToggle={() => setOpenSections(prev => ({ ...prev, harachamanRoshChodesh: !prev.harachamanRoshChodesh }))}
+          titleKey="harachamanRoshChodesh"
+        >
+          {text.sections.harachamanRoshChodesh.map((line, idx) => renderLine(line, idx))}
+        </CollapsibleSection>
+      )}
+
+      {text.sections.harachamanMoed && text.sections.harachamanMoed.length > 0 && (
+        <CollapsibleSection
+          isOpen={openSections.harachamanMoed}
+          onToggle={() => setOpenSections(prev => ({ ...prev, harachamanMoed: !prev.harachamanMoed }))}
+          titleKey="harachamanMoed"
+        >
+          {text.sections.harachamanMoed.map((line, idx) => renderLine(line, idx))}
+        </CollapsibleSection>
+      )}
+
+      {text.sections.benevolentEnd && text.sections.benevolentEnd.length > 0 && (
+        <SectionCard sectionKey="benevolentEnd">
+          {text.sections.benevolentEnd}
         </SectionCard>
       )}
 
