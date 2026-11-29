@@ -300,8 +300,8 @@ export const translations = {
     },
     onMussafDays: {
       hebrew: 'ביום שמתפללים בו מוסף ובמלווה מלכה:',
-      french: 'Les jours où l\'on prie Moussaf et à Melavé Malka:',
-      english: 'On days when Mussaf is prayed and at Melave Malka:',
+      french: 'Les jours où l\'on prie Moussaf et à Melavé Malka (samedi soir) :',
+      english: 'On days when Mussaf is prayed and at Melave Malka (Saturday night):',
     },
     atWedding: {
       hebrew: 'בחתונה:',
@@ -411,6 +411,8 @@ const instructionTranslationMap: Record<string, keyof typeof translations.instru
   'Une femme mariée dit :': 'marriedWomanSays',
   'Un invité dit :': 'guestSays',
   'Les jours où l\'on prie Moussaf et à Melavé Malka :': 'onMussafDays',
+  'Les jours où l\'on prie Moussaf et à Melavé Malka (samedi soir) :': 'onMussafDays',
+  'On days when Mussaf is prayed and at Melave Malka (Saturday night):': 'onMussafDays',
   // Wedding additions
   'בחתונה:': 'atWedding',
   'At a wedding:': 'atWedding',
