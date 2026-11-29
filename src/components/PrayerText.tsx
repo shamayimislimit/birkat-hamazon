@@ -143,7 +143,9 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     ];
 
     // Parse mixed content (Hebrew with instructional notes)
-    const segments: Array<{ text: string; isComment: boolean }> = [];
+    // `cond` marks a conditional alternative "(condition: words)": the words stay inline in
+    // parentheses and the condition is shown as a note under the line
+    const segments: Array<{ text: string; isComment: boolean; cond?: string }> = [];
     let currentPos = 0;
     
     // First, handle parentheses
@@ -185,8 +187,7 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
             // Translate the instructional prefix (e.g. בחתונה: → "Au mariage :")
             const translatedBefore = translateInstruction(beforeColon, language);
 
-            segments.push({ text: '(' + translatedBefore, isComment: true });
-            segments.push({ text: afterColon + ')', isComment: false });
+            segments.push({ text: '(' + afterColon.trim() + ')', isComment: false, cond: translatedBefore.trim() });
           } else {
             // In phonetic mode, parentheses content is not a comment unless it's instruction text
             segments.push({ text: parenMatch.content, isComment: phoneticMode ? false : !hasNikkud(innerText) });
@@ -243,6 +244,41 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
         <p key={idx} className={`leading-relaxed ${prayerFontClass} ${isBold ? 'font-bold' : ''} ${lineHasHebrew ? 'text-right' : ''}`} dir={lineDir}>
           {displayLine}
         </p>
+      );
+    }
+
+    // Conditional alternatives: leading instructions on their own rows, then the prayer as ONE
+    // paragraph (alternatives inline in parentheses, never split across rows), then one note per
+    // alternative ("condition: words") in the reader's language direction
+    const conds = segments.filter((s) => s.cond);
+    if (conds.length > 0) {
+      const firstPrayer = segments.findIndex((s) => !s.isComment);
+      const lead = firstPrayer > 0 ? segments.slice(0, firstPrayer) : [];
+      const body = firstPrayer >= 0 ? segments.slice(firstPrayer) : segments;
+      const bodyText = body.map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
+      const bodyDir = hasHebrew(bodyText) ? 'rtl' : 'ltr';
+      const noteDir = language === 'hebrew' ? 'rtl' : 'ltr';
+      return (
+        <div key={idx} className={`grid gap-1 leading-relaxed ${prayerFontClass} ${isBold ? 'font-bold' : ''}`}>
+          {lead.map((s, i) => {
+            const d = hasHebrew(s.text) ? 'rtl' : 'ltr';
+            return (
+              <div key={`l${i}`} dir={d} className={`${d === 'rtl' ? 'text-right' : 'text-left'} text-muted-foreground/60 text-sm`}>
+                {s.text.trim()}
+              </div>
+            );
+          })}
+          <p dir={bodyDir} className={bodyDir === 'rtl' ? 'text-right' : 'text-left'}>
+            {body.map((s, i) => (
+              <span key={i} className={s.isComment && !s.cond ? 'text-muted-foreground/60' : ''}>{s.text}</span>
+            ))}
+          </p>
+          {conds.map((s, i) => (
+            <div key={`n${i}`} dir={noteDir} className={`${noteDir === 'rtl' ? 'text-right' : 'text-left'} text-muted-foreground/60 text-sm`}>
+              {s.cond} <bdi>{s.text.slice(1, -1).trim()}</bdi>
+            </div>
+          ))}
+        </div>
       );
     }
 
