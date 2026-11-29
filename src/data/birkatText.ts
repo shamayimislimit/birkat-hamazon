@@ -261,23 +261,14 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
       ],
       conclusion: [
         "Harachaman hu yechayenu viyzakenu viykarvenu limot haMashiach ulevinyanbeit hamikdash ulchayei ha'olam haba.",
-        "",
         "Magdil (on days when Musaf is recited and at Melaveh Malkah: Migdol) yeshu'ot malko, ve'oseh chesed limshicho leDavid ulzar'o ad olam.",
-        "",
         "Kefirim rashu vera'evu vedorshei Adonai lo yachseru chol tov.",
-        "",
         "Na'ar hayiti gam zakanti velo ra'iti tzadik ne'ezav vezar'o mevakēsh lachem.",
-        "",
         "Kol hayom chonen umalveh vezar'o livrachah.",
-        "",
         "Mah she'achalnu yihyeh lesov'ah, umah sheishatinu yihyeh lirfu'ah, umah shehotarnu yihyeh livrachah, kedichtiv: Vayiten lifneihem vayochlu vayotiru kidvar Adonai.",
-        "",
         "Beruchim atem ladonai oseh shamayim va'aretz.",
-        "",
         "Baruch hagever asher yivtach badonai vehayah Adonai mivtacho.",
-        "",
         "Adonai oz le'amo yiten Adonai yevarech et amo vashalom.",
-        "",
         "**Oseh shalom bimromav hu verachamav ya'aseh shalom aleinu ve'al kol amo Yisrael ve'imru amen.**"
       ],
       shevaBrachot: [
