@@ -269,6 +269,7 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
         "Beruchim atem ladonai oseh shamayim va'aretz.",
         "Baruch hagever asher yivtach badonai vehayah Adonai mivtacho.",
         "Adonai oz le'amo yiten Adonai yevarech et amo vashalom.",
+        "",
         "**Oseh shalom bimromav hu verachamav ya'aseh shalom aleinu ve'al kol amo Yisrael ve'imru amen.**"
       ],
       shevaBrachot: [
