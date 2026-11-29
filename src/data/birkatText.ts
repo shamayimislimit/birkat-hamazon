@@ -130,7 +130,7 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
       benevolentEnd: [
         "Some add: Harachaman hu yevarech et medinat Yisrael, reshit tzemiḥat ge'ulatenu.",
         "Harachaman hu yevarech et chayalei tzeva hahagana leYisrael ve'anshei kochot habitachon, ha'omdim al mishmar artzenu ve'arei Eloheinu, migvul haLevanon ve'ad midbar Mitzrayim, umin hayam hagadol ad levo ha'aravah, bayabashah ba'avir uvayam.",
-        "",
+        "---",
         "Harachaman hu yezakenu limot haMashiaḥ ulchayei ha'olam haba. Migdil (on days when Musaf is recited and at Melaveh Malkah: Migdol) yeshu'ot malko, ve'oseh chesed limshicho, leDavid ulzar'o ad olam.",
         "**Oseh shalom bimromav, hu ya'aseh shalom aleinu ve'al kol Yisrael. Ve'imru: Amen.**"
       ],
@@ -233,7 +233,7 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
         "",
         "Some add: Harachaman hu yevarech et medinat Yisrael, reshit tzemiḥat ge'ulatenu.",
         "Harachaman hu yevarech et chayalei tzeva hahagana leYisrael ve'anshei kochot habitachon ha'omdim al mishmar artzenu.",
-        "",
+        "---",
         "Harachaman hu yita Torato ve'ahavato belibenu vetihyeh yir'ato al panenu levilti necheta, veyihyu chol ma'asenu leshem shamayim.",
       ],
       harachamanRoshChodesh: [

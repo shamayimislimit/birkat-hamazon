@@ -42,6 +42,11 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
   };
 
   const renderLine = (line: string, idx: number) => {
+    // "---" marks a visible separator between two blocks
+    if (line.trim() === '---') {
+      return <hr key={idx} className="my-4 mx-auto w-2/3 border-0 border-t border-primary/25" />;
+    }
+
     // Handle empty lines as spacing
     if (line.trim() === '') {
       return <div key={idx} className="h-4" />;
