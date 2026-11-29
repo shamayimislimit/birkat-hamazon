@@ -242,9 +242,7 @@ const getHebrewPhoneticText = (nosach: Nosach): BirkatContent => {
       harachamanMoed: [
         "On Sukkot:",
         "Harachaman hu yezakenu leshev besukat oro shel livyatan.",
-        "",
         "Harachaman hu yashpi'a aleinu shefa kedushah vetaharah mishiv'ah ushpizin ila'in kadishin, zechutam tehe magen vetzinah ba'adenu.",
-        "",
         "Harachaman hu yakim lanu et sukat David hanofelet.",
         "",
         "On Chol Hamoed:",
