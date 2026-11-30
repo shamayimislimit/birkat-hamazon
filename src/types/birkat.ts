@@ -17,6 +17,8 @@ export interface HebrewCalendarEvent {
   isChanukah: boolean;
   isShabbat: boolean;
   isYomTov: boolean;
+  /** Additions said today (rubric keys + 'chanukah' / 'purim'), see lib/occasions */
+  occasions: Set<import('@/lib/occasions').Occasion>;
 }
 
 export interface PrayerSection {

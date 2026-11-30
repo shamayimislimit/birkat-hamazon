@@ -147,6 +147,11 @@ export const translations = {
     french: 'Yaalé Véyavo',
     english: 'Yaaleh Veyavo',
   },
+  today: {
+    hebrew: 'היום',
+    french: 'Aujourd\'hui',
+    english: 'Today',
+  },
   harachamanRoshChodesh: {
     hebrew: 'ראש חודש',
     french: 'Roch Hodech',
@@ -431,6 +436,9 @@ const instructionTranslationMap: Record<string, keyof typeof translations.instru
   'Some add:': 'someAdd',
   'Certains ajoutent :': 'someAdd',
 };
+
+/** Key of a known instruction (e.g. 'בראש חודש:' → 'onRoshChodesh'), or undefined. */
+export const instructionKeyOf = (text: string): string | undefined => instructionTranslationMap[text];
 
 export const translateInstruction = (text: string, language: Language): string => {
   const instructionKey = instructionTranslationMap[text];

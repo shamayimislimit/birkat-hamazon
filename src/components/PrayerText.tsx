@@ -5,7 +5,8 @@ import { Language, Nosach, PrayerFont } from '@/types/birkat';
 import { Card } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { ChevronDown } from 'lucide-react';
-import { getTranslation, translateInstruction, translations } from '@/data/translations';
+import { getTranslation, instructionKeyOf, translateInstruction, translations } from '@/data/translations';
+import { Occasion } from '@/lib/occasions';
 
 interface PrayerTextProps {
   language: Language;
@@ -375,19 +376,70 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     });
   };
 
+  // Today's additions: their sections open by default and the words to add are highlighted
+  const occ = calendar.occasions;
+  const isMoed = occ.has('onPesach') || occ.has('onSukkot') || occ.has('onCholHamoed');
+
+  // Rubric key at the start of a line ("בראש חודש: …" / "On Sukkot:"), and whether the rubric is alone
+  const rubricOf = (line: string): { key?: string; alone: boolean } => {
+    const trimmed = line.trim();
+    const colon = trimmed.indexOf(':');
+    if (colon < 0) return { alone: false };
+    const key = instructionKeyOf(trimmed.slice(0, colon + 1));
+    return key ? { key, alone: trimmed.length === colon + 1 } : { alone: false };
+  };
+
+  // Which lines of a section are said today. A rubric alone on its line covers the following
+  // lines until a blank line; an inline rubric covers only its own line; unlabelled lines follow
+  // the section itself. Generic rubrics (e.g. "add Ya'aleh Veyavo here") are never highlighted.
+  const todayLines = (lines: string[], sectionToday: boolean): boolean[] => {
+    if (!sectionToday) return lines.map(() => false);
+    let current: string | null = null;
+    return lines.map((line) => {
+      if (line.trim() === '') { current = null; return false; }
+      const { key, alone } = rubricOf(line);
+      if (key && alone) { current = key; return occ.has(key as Occasion); }
+      if (key === 'onRoshChodeshAddYaaleh') return false;
+      if (key) return occ.has(key as Occasion);
+      return current ? occ.has(current as Occasion) : true;
+    });
+  };
+
+  const sectionToday = (lines: string[] | undefined, candidate: boolean) =>
+    !!lines && candidate && todayLines(lines, true).some(Boolean);
+  const todaySections = {
+    chanukah: sectionToday(text.sections.chanukah, occ.has('chanukah')),
+    purim: sectionToday(text.sections.purim, occ.has('purim')),
+    yaalehVeyavo: sectionToday(text.sections.roshChodesh, occ.has('onRoshChodesh') || isMoed),
+    harachamanRoshChodesh: sectionToday(text.sections.harachamanRoshChodesh, occ.has('onRoshChodesh')),
+    // e.g. Ashkenaz has only a Sukkot line here: nothing to add on Chol Hamoed Pesach
+    harachamanMoed: sectionToday(text.sections.harachamanMoed, occ.has('onSukkot') || occ.has('onCholHamoed')),
+  };
+
+  const renderTodayLines = (lines: string[], sectionToday: boolean) => {
+    const marks = todayLines(lines, sectionToday);
+    return lines.map((line, idx) =>
+      marks[idx] ? (
+        <div key={idx} className="text-amber-700 dark:text-amber-300 font-semibold">{renderLine(line, idx)}</div>
+      ) : (
+        renderLine(line, idx)
+      )
+    );
+  };
+
   const [openSections, setOpenSections] = useState({
     zimmun: false,
     roshChodesh: false,
-    chanukah: false,
-    purim: false,
+    chanukah: todaySections.chanukah,
+    purim: todaySections.purim,
     shabbat: false,
-    yaalehVeyavo: false,
+    yaalehVeyavo: todaySections.yaalehVeyavo,
     wedding: false,
     guestBlessing: false,
     britMilah: false,
     shevaBrachot: false,
-    harachamanRoshChodesh: false,
-    harachamanMoed: false,
+    harachamanRoshChodesh: todaySections.harachamanRoshChodesh,
+    harachamanMoed: todaySections.harachamanMoed,
   });
 
   const SectionCard = ({ children, sectionKey, transparent = false }: { children: string[]; sectionKey: string; transparent?: boolean }) => {
@@ -414,13 +466,15 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     onToggle, 
     titleKey, 
     children,
-    isSpecial = false
+    isSpecial = false,
+    today = false
   }: { 
     isOpen: boolean; 
     onToggle: () => void; 
     titleKey: keyof typeof translations; 
     children: React.ReactNode;
     isSpecial?: boolean;
+    today?: boolean;
   }) => {
     // In phonetic mode, use English transliteration for Hebrew, otherwise use the selected language
     const displayLanguage = phoneticMode && language === 'hebrew' ? 'english' : language;
@@ -435,7 +489,9 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     const contentAlign = contentHasHebrew ? 'text-right' : (isRtl ? 'text-right' : 'text-left');
     
     // Special styling for Sheva Brachot
-    const cardClassName = isSpecial
+    const cardClassName = today
+      ? `p-2 bg-amber-50/80 dark:bg-amber-950/30 backdrop-blur-sm border-2 border-amber-400 shadow-md rounded-[var(--radius)] w-fit ${isRtl ? 'mr-0 ml-auto' : 'ml-0 mr-auto'} transition-all duration-300`
+      : isSpecial
       ? `p-3 bg-gradient-to-br from-primary/20 via-primary/10 to-accent/15 backdrop-blur-sm border-2 border-primary/50 shadow-lg hover:shadow-xl hover:border-primary/70 rounded-[var(--radius)] w-fit ${isRtl ? 'mr-0 ml-auto' : 'ml-0 mr-auto'} transition-all duration-300`
       : `p-2 bg-accent/10 backdrop-blur-sm border border-accent/30 shadow-sm hover:shadow-md rounded-[var(--radius)] w-fit ${isRtl ? 'mr-0 ml-auto' : 'ml-0 mr-auto'} transition-all duration-300`;
     
@@ -458,6 +514,11 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
           >
             {title}
           </h3>
+          {today && (
+            <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
+              {getTranslation('today', language)}
+            </span>
+          )}
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div 
@@ -501,16 +562,18 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
         isOpen={openSections.chanukah}
         onToggle={() => setOpenSections(prev => ({ ...prev, chanukah: !prev.chanukah }))}
         titleKey="chanukah"
+        today={todaySections.chanukah}
       >
-        {text.sections.chanukah && text.sections.chanukah.map((line, idx) => renderLine(line, idx))}
+        {text.sections.chanukah && renderTodayLines(text.sections.chanukah, todaySections.chanukah)}
       </CollapsibleSection>
 
       <CollapsibleSection
         isOpen={openSections.purim}
         onToggle={() => setOpenSections(prev => ({ ...prev, purim: !prev.purim }))}
         titleKey="purim"
+        today={todaySections.purim}
       >
-        {text.sections.purim && text.sections.purim.map((line, idx) => renderLine(line, idx))}
+        {text.sections.purim && renderTodayLines(text.sections.purim, todaySections.purim)}
       </CollapsibleSection>
 
       {text.sections.mainBlessingPart2 && text.sections.mainBlessingPart2.length > 0 && (
@@ -540,8 +603,9 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
           isOpen={openSections.yaalehVeyavo}
           onToggle={() => setOpenSections(prev => ({ ...prev, yaalehVeyavo: !prev.yaalehVeyavo }))}
           titleKey="yaalehVeyavo"
+          today={todaySections.yaalehVeyavo}
         >
-          {text.sections.roshChodesh.map((line, idx) => renderLine(line, idx))}
+          {text.sections.roshChodesh && renderTodayLines(text.sections.roshChodesh, todaySections.yaalehVeyavo)}
         </CollapsibleSection>
       )}
 
@@ -563,8 +627,9 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
           isOpen={openSections.harachamanRoshChodesh}
           onToggle={() => setOpenSections(prev => ({ ...prev, harachamanRoshChodesh: !prev.harachamanRoshChodesh }))}
           titleKey="harachamanRoshChodesh"
+          today={todaySections.harachamanRoshChodesh}
         >
-          {text.sections.harachamanRoshChodesh.map((line, idx) => renderLine(line, idx))}
+          {text.sections.harachamanRoshChodesh && renderTodayLines(text.sections.harachamanRoshChodesh, todaySections.harachamanRoshChodesh)}
         </CollapsibleSection>
       )}
 
@@ -573,8 +638,9 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
           isOpen={openSections.harachamanMoed}
           onToggle={() => setOpenSections(prev => ({ ...prev, harachamanMoed: !prev.harachamanMoed }))}
           titleKey="harachamanMoed"
+          today={todaySections.harachamanMoed}
         >
-          {text.sections.harachamanMoed.map((line, idx) => renderLine(line, idx))}
+          {text.sections.harachamanMoed && renderTodayLines(text.sections.harachamanMoed, todaySections.harachamanMoed)}
         </CollapsibleSection>
       )}
 

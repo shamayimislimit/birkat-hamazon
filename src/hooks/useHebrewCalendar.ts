@@ -1,33 +1,27 @@
-import { useMemo } from 'react';
-import { HDate, months } from '@hebcal/core';
+import { useEffect, useState } from 'react';
 import { HebrewCalendarEvent } from '@/types/birkat';
+import { appNow, hebrewDateAt, occasionsOn } from '@/lib/occasions';
+
+const compute = (): HebrewCalendarEvent => {
+  const now = appNow();
+  const hd = hebrewDateAt(now);
+  const occasions = occasionsOn(hd);
+  return {
+    isRoshChodesh: occasions.has('onRoshChodesh'),
+    isChanukah: occasions.has('chanukah'),
+    isShabbat: hd.getDay() === 6,
+    isYomTov: false,
+    occasions,
+  };
+};
 
 export const useHebrewCalendar = (): HebrewCalendarEvent => {
-  return useMemo(() => {
-    const hDate = new HDate();
-    const dayOfWeek = hDate.getDay();
-    const month = hDate.getMonth();
-    const day = hDate.getDate();
-
-    // Check if Rosh Chodesh (1st or 30th of month)
-    const isRoshChodesh = day === 1 || day === 30;
-
-    // Check if Chanukah (25 Kislev - 2 Tevet)
-    const isChanukah = 
-      (month === months.KISLEV && day >= 25) || 
-      (month === months.TEVET && day <= 2);
-
-    // Check if Shabbat (Saturday)
-    const isShabbat = dayOfWeek === 6;
-
-    // For simplicity, we'll mark all special occasions as Yom Tov
-    const isYomTov = false; // This would need more complex logic for actual holidays
-
-    return {
-      isRoshChodesh,
-      isChanukah,
-      isShabbat,
-      isYomTov,
-    };
+  const [calendar, setCalendar] = useState(compute);
+  // An app left open across sunset: recompute when it comes back to the foreground
+  useEffect(() => {
+    const refresh = () => document.visibilityState === 'visible' && setCalendar(compute());
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
   }, []);
+  return calendar;
 };
