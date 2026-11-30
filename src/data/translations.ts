@@ -152,6 +152,11 @@ export const translations = {
     french: 'Aujourd\'hui',
     english: 'Today',
   },
+  shushanPurimNote: {
+    hebrew: 'שושן פורים: בירושלים אומרים היום על הניסים של פורים. מחוץ לירושלים אין אומרים.',
+    french: 'Chouchan Pourim : à Jérusalem, on dit aujourd\'hui Al Hanissim de Pourim. En dehors de Jérusalem, on ne le dit pas.',
+    english: 'Shushan Purim: in Jerusalem, Al Hanissim of Purim is said today. Outside Jerusalem it is not said.',
+  },
   harachamanRoshChodesh: {
     hebrew: 'ראש חודש',
     french: 'Roch Hodech',

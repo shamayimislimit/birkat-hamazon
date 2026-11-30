@@ -9,7 +9,8 @@ export type Occasion =
   | 'onCholHamoedSukkot'
   | 'onCholHamoed'
   | 'chanukah'
-  | 'purim';
+  | 'purim'
+  | 'shushanPurim';
 
 const JERUSALEM = Location.lookup('Jerusalem')!;
 
@@ -40,6 +41,8 @@ export const occasionsOn = (hd: HDate): Set<Occasion> => {
   // Purim: 14 Adar (Adar II in a leap year)
   const purimMonth = HDate.isLeapYear(year) ? months.ADAR_II : months.ADAR_I;
   if (month === purimMonth && day === 14) set.add('purim');
+  // Shushan Purim (15 Adar): Al Hanissim is said in Jerusalem only, shown with an explanation
+  if (month === purimMonth && day === 15) set.add('shushanPurim');
 
   // Chol Hamoed Sukkot in Israel: 16–21 Tishrei (Hoshana Rabba included)
   if (month === months.TISHREI && day >= 16 && day <= 21) {

@@ -409,7 +409,7 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     !!lines && candidate && todayLines(lines, true).some(Boolean);
   const todaySections = {
     chanukah: sectionToday(text.sections.chanukah, occ.has('chanukah')),
-    purim: sectionToday(text.sections.purim, occ.has('purim')),
+    purim: sectionToday(text.sections.purim, occ.has('purim') || occ.has('shushanPurim')),
     yaalehVeyavo: sectionToday(text.sections.roshChodesh, occ.has('onRoshChodesh') || isMoed),
     harachamanRoshChodesh: sectionToday(text.sections.harachamanRoshChodesh, occ.has('onRoshChodesh')),
     // e.g. Ashkenaz has only a Sukkot line here: nothing to add on Chol Hamoed Pesach
@@ -467,7 +467,8 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     titleKey, 
     children,
     isSpecial = false,
-    today = false
+    today = false,
+    note
   }: { 
     isOpen: boolean; 
     onToggle: () => void; 
@@ -475,6 +476,8 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
     children: React.ReactNode;
     isSpecial?: boolean;
     today?: boolean;
+    /** Explanation shown above the text, e.g. who says it today */
+    note?: string;
   }) => {
     // In phonetic mode, use English transliteration for Hebrew, otherwise use the selected language
     const displayLanguage = phoneticMode && language === 'hebrew' ? 'english' : language;
@@ -521,6 +524,11 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
           )}
         </CollapsibleTrigger>
         <CollapsibleContent>
+          {note && (
+            <p dir={language === 'hebrew' ? 'rtl' : 'ltr'} className={`mt-3 px-2 text-sm font-medium text-amber-800 dark:text-amber-200 ${language === 'hebrew' ? 'text-right' : 'text-left'}`}>
+              {note}
+            </p>
+          )}
           <div 
             className={`space-y-2 mt-4 px-2 ${contentAlign}`}
             style={{ fontSize: `${fontSize}px` }}
@@ -572,6 +580,7 @@ export const PrayerText = ({ language, nosach, phoneticMode, fontSize, prayerFon
         onToggle={() => setOpenSections(prev => ({ ...prev, purim: !prev.purim }))}
         titleKey="purim"
         today={todaySections.purim}
+        note={occ.has('shushanPurim') ? getTranslation('shushanPurimNote', language) : undefined}
       >
         {text.sections.purim && renderTodayLines(text.sections.purim, todaySections.purim)}
       </CollapsibleSection>
